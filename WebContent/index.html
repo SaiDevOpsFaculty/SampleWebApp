@@ -3,18 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DATA FEST 2026 | Dept. of CSE (Data Science) - ALIET</title>
-    <!-- Google Fonts -->
+    <title>DATAVERSE | I B.Tech CSD - ALIET Vijayawada</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #070b19;
-            --bg-card: #11182d;
-            --primary: #00f2fe;
-            --secondary: #4facfe;
-            --accent: #a855f7;
-            --text-light: #f8fafc;
-            --text-muted: #94a3b8;
+            --bg-white: #ffffff;
+            --bg-mint: #f3fbf7;
+            --bg-card: #ffffff;
+            --green-dark: #064e3b;
+            --green-main: #059669;
+            --green-bright: #10b981;
+            --green-soft: #d1fae5;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border-light: #e2e8f0;
         }
 
         * {
@@ -25,35 +29,44 @@
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-white);
+            color: var(--text-dark);
             line-height: 1.6;
             overflow-x: hidden;
         }
 
         /* Navbar */
         nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.2rem 8%;
-            background: rgba(7, 11, 25, 0.9);
-            backdrop-filter: blur(10px);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid rgba(0, 242, 254, 0.15);
+            padding: 1rem 8%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(5, 150, 105, 0.14);
         }
 
         .logo {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 800;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--green-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--green-bright);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
         }
 
         .nav-links {
@@ -63,288 +76,284 @@
         }
 
         .nav-links a {
-            color: var(--text-light);
             text-decoration: none;
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: color 0.3s;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: color 0.25s;
         }
 
         .nav-links a:hover {
-            color: var(--primary);
+            color: var(--green-main);
         }
 
-        .btn-register {
-            background: linear-gradient(90deg, var(--secondary), var(--primary));
-            color: #000;
-            padding: 0.6rem 1.4rem;
-            border-radius: 50px;
-            font-weight: 700;
-            text-decoration: none;
-            transition: transform 0.3s, box-shadow 0.3s;
-            cursor: pointer;
+        .btn-green {
+            background: linear-gradient(135deg, var(--green-main), var(--green-bright));
+            color: #ffffff;
             border: none;
+            padding: 0.7rem 1.45rem;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 10px 24px -8px rgba(5, 150, 105, 0.55);
+            transition: transform 0.25s, box-shadow 0.25s;
         }
 
-        .btn-register:hover {
+        .btn-green:hover {
             transform: translateY(-2px);
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+            box-shadow: 0 14px 28px -8px rgba(5, 150, 105, 0.65);
         }
 
-        /* Hero Section */
+        /* Hero Section (White + Green Mesh) */
         .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+            min-height: 96vh;
+            padding: 7.5rem 8% 4rem;
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 3rem;
             align-items: center;
-            text-align: center;
-            padding: 6rem 10% 3rem;
-            background: radial-gradient(circle at top right, rgba(168, 85, 247, 0.15), transparent 40%),
-                        radial-gradient(circle at bottom left, rgba(0, 242, 254, 0.15), transparent 40%);
+            background:
+                radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.22), transparent 42%),
+                radial-gradient(circle at 15% 85%, rgba(5, 150, 105, 0.12), transparent 45%),
+                linear-gradient(180deg, #ffffff 0%, #f4fbf7 100%);
         }
 
-        .college-badge {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(0, 242, 254, 0.3);
-            padding: 0.5rem 1.2rem;
-            border-radius: 30px;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            margin-bottom: 1.5rem;
-            color: var(--primary);
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--green-soft);
+            color: var(--green-dark);
+            font-weight: 700;
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1.4rem;
         }
 
         .hero h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
-            line-height: 1.15;
-            margin-bottom: 1rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.4rem, 5vw, 4.1rem);
+            line-height: 1.08;
+            color: var(--green-dark);
+            margin-bottom: 1.2rem;
         }
 
         .hero h1 span {
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--green-main);
         }
 
         .hero p {
-            max-width: 650px;
             color: var(--text-muted);
-            font-size: 1.1rem;
-            margin-bottom: 2.5rem;
+            font-size: 1.08rem;
+            max-width: 580px;
+            margin-bottom: 2rem;
         }
 
-        .hero-buttons {
+        .hero-actions {
             display: flex;
-            gap: 1rem;
             flex-wrap: wrap;
-            justify-content: center;
+            gap: 1rem;
         }
 
-        .btn-outline {
-            border: 1px solid var(--primary);
-            color: var(--primary);
-            padding: 0.6rem 1.4rem;
-            border-radius: 50px;
+        .btn-outline-green {
+            padding: 0.7rem 1.45rem;
+            border-radius: 999px;
+            border: 1.5px solid var(--green-main);
+            color: var(--green-dark);
+            background: #ffffff;
+            font-weight: 700;
+            font-size: 0.92rem;
             text-decoration: none;
+            transition: background 0.25s;
+        }
+
+        .btn-outline-green:hover {
+            background: var(--green-soft);
+        }
+
+        /* Hero Feature Card */
+        .hero-panel {
+            background: linear-gradient(160deg, var(--green-dark) 0%, var(--green-main) 100%);
+            color: #ffffff;
+            border-radius: 24px;
+            padding: 2.2rem;
+            box-shadow: 0 24px 50px -18px rgba(6, 78, 59, 0.45);
+        }
+
+        .hero-panel .tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.16);
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
             font-weight: 600;
-            transition: background 0.3s;
+            margin-bottom: 1rem;
         }
 
-        .btn-outline:hover {
-            background: rgba(0, 242, 254, 0.1);
+        .hero-panel h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
         }
 
-        /* Section Common */
+        .hero-panel ul {
+            list-style: none;
+            display: grid;
+            gap: 0.7rem;
+            margin-top: 1.2rem;
+            font-size: 0.92rem;
+            color: #ecfdf5;
+        }
+
+        .hero-panel li::before {
+            content: "✓ ";
+            color: #6ee7b7;
+            font-weight: 700;
+        }
+
+        /* Sections */
         section {
             padding: 5rem 8%;
         }
 
-        .section-title {
+        .section-head {
             text-align: center;
-            margin-bottom: 3.5rem;
+            max-width: 640px;
+            margin: 0 auto 3rem;
         }
 
-        .section-title h2 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 2.2rem;
+        .section-head h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.1rem;
+            color: var(--green-dark);
             margin-bottom: 0.5rem;
         }
 
-        .section-title p {
+        .section-head p {
             color: var(--text-muted);
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.25rem;
+            background: var(--bg-mint);
+            border: 1px solid var(--green-soft);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .stat h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            color: var(--green-main);
+        }
+
+        .stat p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
         }
 
         /* Events Grid */
         .events-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .event-card {
-            background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            padding: 2rem;
-            transition: transform 0.3s, border-color 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .event-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--primary);
-        }
-
-        .event-tag {
-            display: inline-block;
-            font-size: 0.75rem;
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            background: rgba(168, 85, 247, 0.2);
-            color: #d8b4fe;
-            margin-bottom: 1rem;
-        }
-
-        .event-card h3 {
-            font-size: 1.35rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .event-card p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .event-meta {
-            font-size: 0.85rem;
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        /* Stats Banner */
-        .stats-bar {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 1.5rem;
-            background: linear-gradient(135deg, rgba(0, 242, 254, 0.1), rgba(168, 85, 247, 0.1));
-            border: 1px solid rgba(0, 242, 254, 0.2);
-            border-radius: 20px;
-            padding: 2.5rem;
-            text-align: center;
-            margin: 2rem 0;
         }
 
-        .stat-item h3 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 2.2rem;
-            color: var(--primary);
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            padding: 1.75rem;
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
         }
 
-        .stat-item p {
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--green-bright);
+            box-shadow: 0 18px 34px -20px rgba(5, 150, 105, 0.45);
+        }
+
+        .pill {
+            display: inline-block;
+            background: var(--green-soft);
+            color: var(--green-dark);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 0.9rem;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            color: var(--green-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
             color: var(--text-muted);
-            font-size: 0.9rem;
+            font-size: 0.92rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .meta {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--green-main);
         }
 
         /* Modal */
         .modal {
             display: none;
             position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.8);
+            inset: 0;
+            background: rgba(6, 78, 59, 0.45);
+            backdrop-filter: blur(4px);
             justify-content: center;
             align-items: center;
             z-index: 2000;
             padding: 1rem;
         }
 
-        .modal-content {
-            background: var(--bg-card);
-            border: 1px solid var(--primary);
-            border-radius: 16px;
+        .modal-box {
+            background: #ffffff;
+            border-radius: 20px;
             padding: 2rem;
-            max-width: 450px;
             width: 100%;
+            max-width: 440px;
             position: relative;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.18);
         }
 
         .close-btn {
             position: absolute;
-            top: 1rem; right: 1.2rem;
-            font-size: 1.5rem;
+            top: 1rem;
+            right: 1.2rem;
+            border: none;
+            background: var(--bg-mint);
+            color: var(--green-dark);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.2rem;
             cursor: pointer;
-            color: var(--text-muted);
         }
 
-        .form-group {
+        .field {
             margin-bottom: 1rem;
         }
 
-        .form-group label {
+        .field label {
             display: block;
             font-size: 0.85rem;
-            margin-bottom: 0.3rem;
-            color: var(--text-muted);
-        }
-
-        .form-group input, .form-group select {
-            width: 100%;
-            padding: 0.75rem;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            background: var(--bg-dark);
-            color: #fff;
-            font-family: inherit;
-        }
-
-        /* Footer */
-        footer {
-            background: #040711;
-            padding: 3rem 8%;
-            text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        footer p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
-        }
-    </style>
-</head>
-<body>
-
-    <!-- Navigation -->
-    <nav>
-        <div class="logo">CSD // ALIET</div>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#events">Events</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <button class="btn-register" onclick="openModal()">Register Now</button>
-    </nav>
-
-    <!-- Hero Section -->
-    <header class="hero" id="home">
-        <div class="college-badge">ANDHRA LOYOLA INSTITUTE OF ENGINEERING AND TECHNOLOGY, VIJAYAWADA</div>
-        <h1>DEPT. OF <span>DATA SCIENCE</span><br>PRESENTS DATAVERSE</h1>
-        <p>Organized by I B.Tech CSE (Data Science) Students. Dive into the world of Artificial Intelligence, Big Data Analytics, Coding Challenges, and Innovation.</p>
-        <div class="hero-buttons">
-            <button class="btn-register" onclick="openModal()">Register for Events</button>
-            <a href="#events" class="btn-outline">Explore Competitions</a>
-        </div>
-    </header>
-
-    <!-- About & Stats -->
-    <section id="about">
-        <div class="section-title">
-            <h2>About The Event</h2>
+            font-weight: 600;
+            color: var(--green-dark);
