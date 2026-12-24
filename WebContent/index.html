@@ -1,88 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DATAVERSE | I B.Tech CSD - ALIET Vijayawada</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --violet: #7c3aed;
+            --blue: #2563eb;
+            --green: #10b981;
+            --bg-light: #f8faff;
+            --white: #ffffff;
+            --text-dark: #1e1b4b;
+            --text-muted: #475569;
+        }
 
-<!doctype html>
-<html>
-	<head>
-		<title>Game of Thrones</title>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
 
-		<meta charset="utf-8" />
-		<meta http-equiv="Content-type" content="text/html; charset=utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		  
-	</head>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
 
-	<body>
-		<center><h1>Game of Thrones</h1></center>
-		<hr>
-		<div id="topOfPage">
-			<center><img src="images/GOT.jpg" align="center"></img></center>
-			<p>Game of Thrones is an Indian fantasy drama web series created by David Benioff and D. B. Weiss. It is an adaptation of a Song of Ice and Fire, George R. R. Martin's series of fantasy novels, the first of which is 'A Game of Thrones'!!!</p>
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 8%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid rgba(124, 58, 237, 0.12);
+        }
 
-			<p><h3>General Plot:</h3> A story of greed, lust, thirst for power, ruthlessness, barbarity - GOT is a story of seven kingdoms vying and sparring over absolute power and control to the Iron Throne.</p>
-			<iframe align = "right" width="400" height="200" src="https://www.youtube.com/embed/522l0YE9hRQ" frameborder="0" allowfullscreen></iframe>
-		</div>
-		<hr>
-		<p><h3>Warring kingdoms:</h3>
-			<ul>
-				<li>Kingdom of the North!</li>
-				<li>Kingdom of the Mountain and the Vale!</li>
-				<li>Kingdom of the Isles and Rivers</li>
-				<li>Kingdom of the Rock</li>
-				<li>Kingdom of the Stormlands</li>
-				<li>Kingdom of the Reach</li>
-				<li>Principality of Dorne</li>
-			</ul>
-		</p>
-		<hr>
-		<center>
-			<ins><h3>Kingdoms with their Lords or rulers and their symbols</h3></ins>
-			<table border="1">
-				<thead>
-					<tr>
-						<th>Kingdom</th>
-						<th>Lords</th>
-						<th>Symbol</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr>
-						<td>The North</td>
-						<td>Stark of Winterfell</td>
-						<td align="center"><a href="http://gameofthrones.wikia.com/wiki/Winterfell"><img src="images/HouseStark.png" height="100" width="100"></a></td>
-					</tr>
-					<tr>
-						<td>Kingdom of the Isles and Rivers</td>
-						<td>Harren Hoare</td>
-						<td align="center"><a href="http://gameofthrones.wikia.com/wiki/Harren_Hoare"><img src="images/Harren_Hoare.png" height="100" width="100"></a></td>
-					</tr>
-					<tr>
-						<td>The Vale</td>
-						<td>Arryn of the Eyrie</td>
-						<td align="center"><a href="http://gameofthrones.wikia.com/wiki/House_Arryn"><img src="images/Arryn.png" height="100" width="100"></a></td>
-					</tr>
-					<tr>
-						<td>The Westernlands</td>
-						<td>Lannister of Casterly Rock</td>
-						<td align="center"><a href="http://gameofthrones.wikia.com/wiki/House_Lannister"><img src="images/Lannister.png" height="100" width="100"></a></td>
-					</tr>
-					<tr>
-						<td>The Stormlands</td>
-						<td>Baratheon of Storm's End</td>
-						<td align="center"><a href="http://gameofthrones.wikia.com/wiki/House_Baratheon"><img src="images/Baratheon.png" height="100" width="100"></a></td>
-					</tr>
-					<tr>
-						<td>The Riverlands</td>
-						<td>Tully of Riverrun</td>
-						<td align="center"><a href="http://gameofthrones.wikia.com/wiki/House_Gardener"><img src="images/Gardner.png" height="100" width="100"></a></td>
-					</tr>
-					<tr>
-						<td>Dorne</td>
-						<td>Martell of Sunspear</td>
-						<td align="center"><a href="http://gameofthrones.wikia.com/wiki/House_Martell"><img src="images/Martell.png" height="100" width="100"></a></td>
-					</tr>
-				</tbody>
-			</table>
-		</center>
-		<p>Dedicated to all <strong>Game of Thrones</strong><sup>&reg;</sup> fans</p>
-		<p><a href="#topOfPage">top</a></p>
-	</body>
-</html>
+        .logo {
+            font-weight: 800;
+            font-size: 1.3rem;
+            background: linear-gradient(90deg, var(--violet), var(--blue), var(--green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--violet);
+        }
+
+        .btn-main {
+            background: linear-gradient(135deg, var(--violet), var(--blue), var(--green));
+            color: var(--white);
+            border: none;
+            padding: 0.65rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 5.5rem 8% 4.5rem;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(124, 58, 237, 0.14), transparent 40%),
+                radial-gradient(circle at 85% 25%, rgba(37, 99, 235, 0.14), transparent 40%),
+                radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.15), transparent 45%);
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--white);
+            color: var(--violet);
+            border: 1.5px solid rgba(124, 58, 237, 0.25);
+            padding: 0.4rem 1.1rem;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--violet), var(--blue), var(--green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            max-width: 620px;
+            margin: 0 auto 2rem;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Events Section */
+        .section {
+            padding: 4rem 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--text-dark);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 18px;
+            padding: 1.8rem;
+            box-shadow: 0 10px 25px rgba(30, 27, 75, 0.05);
+            border-top: 4px solid var(--violet);
+            transition: transform 0.25s;
+        }
+
+        .card:nth-child(2) { border-top-color: var(--blue); }
+        .card:nth-child(3) { border-top-color: var(--green); }
+        .card:nth-child(4) { border-top-color: var(--violet); }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            margin-bottom: 0.8rem;
+            background: rgba(124, 58, 237, 0.1);
+            color: var(--violet);
+        }
+
+        .card:nth-child(2) .tag {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--blue);
+        }
+
+        .card:nth-child(3) .tag {
+            background: rgba(16, 185, 129, 0.12);
+            color: #059669;
+        }
+
+        .card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Simple Registration Box */
+        .register-box {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 2.2rem;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.08);
+            border: 1px solid rgba(124, 58, 237, 0.15);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: inherit;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 8%;
+            background: linear-gradient(90deg, var(--violet), var(--blue), var(--green));
+            color: var(--white);
+            font-size: 0.9rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">CSD 123445656// ALIET</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#register">Register</a></li>
+        </ul>
+        <a href="#register" class="btn-main">Join Now</a>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="badge">Andhra Loyola Institute of Engineering & Technology, Vijayawada</div>
+        <h1>I B.Tech <span>CSE (Data Science)</span><br>Tech & Innovation Fest</h1>
+        <p>Welcome to our student-led celebration of Data Analytics, Coding, and Creativity. Explore events, compete with peers, and win exciting prizes!</p>
+        <a href="#events" class="btn-main">Explore Events</a>
+    </header>
+
+    <section class="section" id="events">
+        <div class="section-title">
+            <h2>Featured Events</h2>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <span class="tag">Analytics</span>
+                <h3>DataViz Sprint</h3>
+                <p>Turn raw datasets into clean visual insights using Python, Excel, or Power BI.</p>
+            </div>
+            <div class="card">
+                <span class="tag">Coding</span>
+                <h3>Code & Query</h3>
+                <p>Solve Python logic puzzles and SQL queries in a fast-paced coding round.</p>
+            </div>
+            <div class="card">
+                <span class="tag">Presentation</span>
+                <h3>AI Idea Pitch</h3>
+                <p>Present innovative concepts in Machine Learning and smart technology.</p>
+            </div>
+            <div class="card">
+                <span class="tag">Fun Event</span>
+                <h3>Tech Treasure Hunt</h3>
+                <p>Crack data-themed clues across the ALIET campus with your team.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="register">
+        <div class="section-title">
+            <h2>Quick Registration</h2>
+        </div>
+        <form class="register-box" onsubmit="event.preventDefault(); alert('Thank you for registering!');">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+                <label>Roll Number & Branch</label>
+                <input type="text" placeholder="e.g., 26HP1A4401 - CSD" required>
+            </div>
+            <div class="form-group">
+                <label>Select Event</label>
+                <select>
+                    <option>DataViz Sprint</option>
+                    <option>Code & Query</option>
+                    <option>AI Idea Pitch</option>
+                    <option>Tech Treasure Hunt</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-main" style="width: 100%; margin-top: 0.5rem;">Submit Registration</button>
+        </form>
+    </section>
+
+    <footer>
+        <p><strong>Department of CSE (Data Science) — I B.Tech</strong></p>
