@@ -1,42 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TheAtoms</title>
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: Arial, sans-serif;
-            background: #f97316;
-            color: #0f172a;
-            text-align: center;
-        }
-        main { padding: 2rem; }
-        h1 { font-size: 3rem; margin: 0 0 0.5rem; }
-        p { color: #1e293b; }
-        button {
-            margin-top: 1rem;
-            padding: 0.7rem 1.5rem;
-            border: 0;
-            border-radius: 8px;
-            background: #0f172a;
-            color: #ffffff;
-            font-weight: bold;
-            cursor: pointer;
-        }
-    </style>
+    <title>ALIET - III B.Tech CSE (AI&ML) Technical Fest</title>
 </head>
-<body>
-    <main>
-        <h1>TheAtoms</h1>
-        <p>Small ideas, built into something big.</p>
-        <button type="button" onclick="document.getElementById('message').textContent = 'Welcome to TheAtoms!'">Say hello</button>
-        <p id="message" aria-live="polite"></p>
-    </main>
-</body>
+<!-- Splitting the page into 3 vertical frames in a single file using srcdoc -->
+<frameset cols="33%, 34%, 33%" border="2">
+    
+    <!-- Frame 1: Coding & Technical Events (Light Blue Background) -->
+    <frame name="coding_frame" srcdoc="
+        <body bgcolor='#E3F2FD' text='#0D47A1' style='font-family: Arial, sans-serif; padding: 15px;'>
+            <center>
+                <h3>ANDHRA LOYOLA INSTITUTE OF ENGINEERING AND TECHNOLOGY</h3>
+                <h4>Dept. of CSE (AI & ML) - III B.Tech</h4>
+                <hr color='#0D47A1'>
+                <h2>💻 Coding & Hackathons</h2>
+            </center>
+            <p>Test your logic, algorithms, and programming speed in our flagship coding challenges:</p>
+            <ul>
+                <li><b>Code-A-Thon:</b> 3-hour competitive programming challenge (C, Python, Java).</li>
+                <li><b>Bug Bounty:</b> Find and fix syntax and logical errors against the clock.</li>
+                <li><b>Web Wizards:</b> Design a responsive webpage in 90 minutes.</li>
+            </ul>
+            <p><b>Venue:</b> CSE Lab 1 & 2<br>
+            <b>Timing:</b> 10:00 AM – 1:00 PM</p>
+        </body>
+    ">
+
+    <!-- Frame 2: AI & ML Special Events (Soft Mint Green Background) -->
+    <frame name="ai_frame" srcdoc="
+        <body bgcolor='#E8F5E9' text='#1B5E20' style='font-family: Arial, sans-serif; padding: 15px;'>
+            <center>
+                <h2>TECHNOVISION 2K26</h2>
+                <h4>Organized by III B.Tech CSE (AI&ML)</h4>
+                <hr color='#1B5E20'>
+                <h2>🤖 AI & Data Science Arena</h2>
+            </center>
+            <p>Showcase your innovation in Artificial Intelligence and Machine Learning:</p>
+            <ul>
+                <li><b>Prompt Engineering Battle:</b> Craft the best prompts to generate accurate AI outputs.</li>
+                <li><b>ML Model Expo:</b> Present working Machine Learning & Deep Learning prototypes.</li>
+                <li><b>Paper Presentation:</b> Present research ideas on GenAI, NLP, and Computer Vision.</li>
+            </ul>
+            <p><b>Venue:</b> AI & ML Seminar Hall<br>
+            <b>Timing:</b> 11:00 AM – 3:00 PM</p>
+        </body>
+    ">
+
+    <!-- Frame 3: Quizzes & Spot Events (Warm Cream/Yellow Background) -->
+    <frame name="non_tech_frame" srcdoc="
+        <body bgcolor='#FFFDE7' text='#E65100' style='font-family: Arial, sans-serif; padding: 15px;'>
+            <center>
+                <h3>ALIET VIJAYAWADA</h3>
+                <h4>Student Innovation Club</h4>
+                <hr color='#E65100'>
+                <h2>🎯 Tech Quiz & Spot Events</h2>
+            </center>
+            <p>Fun, fast-paced technical and brainstorming events open to all branches:</p>
+            <ul>
+                <li><b>Tech Trivia:</b> Rapid-fire quiz on latest tech trends, AI tools, and IT history.</li>
+                <li><b>Poster Presentation:</b> Visually explain futuristic tech concepts.</li>
+                <li><b>Blind Coding:</b> Type the solution with the monitor turned off!</li>
+            </ul>
+            <p><b>Venue:</b> Main Auditorium<br>
+            <b>Timing:</b> 2:00 PM – 4:30 PM</p>
+        </body>
+    ">
+
+    <noframes>
+        <body>Your browser does not support frames.</body>
+    </noframes>
+</frameset>
 </html>
